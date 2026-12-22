@@ -1,0 +1,81 @@
+/*
+ * style.css: all styling for fit finder (one global stylesheet).
+ *
+ * Sections, top to bottom: theme variables (colors + font), page and header, side panels,
+ * accordion tray, canvas, toolbars (undo/redo/delete and layer buttons), selection handles
+ * and fit-box guide, pattern picker, header dot border.
+ * Colors and the font come from the "fit finder" mockup: change the :root variables to re-theme.
+ */
+:root {
+  --burgundy: #3b0f1e;
+  --lime: #e6f7bf;
+  --pink: #efb9d1;
+  --line: rgba(239, 185, 209, .35);
+  --display: "Geostar Fill", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: var(--display); background: var(--lime); color: var(--pink); user-select: none; }
+
+header { display: flex; align-items: center; gap: 18px; padding: 14px 0 14px 24px; background: var(--burgundy); overflow: hidden; }
+h1 { margin: 0; font-size: 2.6rem; font-weight: 400; letter-spacing: .02em; }
+h2 { margin: 6px 0 14px; font-size: 1.5rem; font-weight: 400; }
+
+main { display: grid; grid-template-columns: 320px minmax(0, 1fr) 320px; gap: 24px; padding: 28px 30px; height: calc(100vh - 92px); }
+
+button { font-family: inherit; cursor: pointer; color: var(--pink); background: transparent; border: 1px solid var(--pink); border-radius: 999px; padding: 7px 14px; font-size: .75rem; }
+button:hover:not(:disabled) { background: var(--pink); color: var(--burgundy); }
+button:disabled { opacity: .35; cursor: default; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0; }
+
+/* Dark rounded side panels */
+.tray, .panel { background: var(--burgundy); border-radius: 22px; padding: 18px 20px; overflow-y: auto; }
+.panel label { display: flex; flex-direction: column; gap: 6px; margin: 12px 0; font-size: .85rem; }
+.hint { font-size: .75rem; line-height: 1.5; opacity: .8; }
+input[type="range"] { accent-color: var(--pink); }
+
+/* Accordion tray */
+.tray-section { border-bottom: 1px solid var(--line); }
+.tray-head { display: flex; justify-content: space-between; align-items: center; width: 100%; border: 0; border-radius: 0; padding: 14px 0; font-size: 1.3rem; text-align: left; }
+.tray-head:hover:not(:disabled) { background: transparent; color: #fff; }
+.chev { transition: transform .15s; }
+.chev.up { transform: rotate(180deg); }
+.tray-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 4px 0 16px; }
+.tray-item { text-align: center; font-size: .65rem; cursor: grab; touch-action: none; }
+.tray-item svg { width: 100%; height: 80px; }
+
+/* Canvas sits directly on the lime background (no card) */
+.stage { display: flex; flex-direction: column; align-items: center; min-height: 0; min-width: 0; }
+.canvas { flex: 1 1 0; min-height: 0; width: 100%; touch-action: none; }
+.placed { cursor: move; }
+
+.swatches { display: flex; gap: 8px; margin-bottom: 6px; }
+.swatch { width: 30px; height: 30px; border-radius: 50%; padding: 0; border: 2px solid var(--pink); }
+.ghost { position: fixed; pointer-events: none; transform: translate(-50%, -50%); opacity: .8; z-index: 10; }
+
+/* Selection outline, resize handles, and the mannequin fit-box guide. */
+.sel { fill: none; stroke: var(--burgundy); stroke-width: 2; stroke-dasharray: 5 4; vector-effect: non-scaling-stroke; pointer-events: none; }
+.handle { fill: var(--lime); stroke: var(--burgundy); stroke-width: 2; vector-effect: non-scaling-stroke; cursor: nwse-resize; }
+.guide { fill: none; stroke: var(--burgundy); stroke-width: 1.5; stroke-dasharray: 2 5; opacity: .6; }
+.guide.attached { stroke-dasharray: none; opacity: 1; stroke-width: 2.5; }
+
+/* Pattern picker: pill buttons, filled when active */
+.field { display: flex; flex-direction: column; gap: 6px; margin: 12px 0; font-size: .85rem; }
+button.on { background: var(--pink); color: var(--burgundy); }
+
+/* Undo / redo / delete under the canvas: filled burgundy pills */
+.toolbar { display: flex; gap: 12px; padding-top: 14px; }
+.toolbar button { background: var(--burgundy); border: 0; padding: 10px 24px; font-size: .95rem; white-space: nowrap; }
+.toolbar button:hover:not(:disabled) { background: var(--pink); color: var(--burgundy); }
+
+/* Layer buttons above the curtain: same pill look; fixed height so the canvas doesn't shift when empty */
+.toolbar.top { padding: 0 0 14px; min-height: 52px; align-items: center; }
+.toolbar.top { gap: 8px; }
+.toolbar.top button { padding: 10px 16px; font-size: .85rem; }
+
+/* Header dot border: one small dot, then a row alternating small and large dots (an 80px tile). */
+.dot { flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--pink); }
+.dots {
+  flex: 1; align-self: stretch; min-height: 40px; margin-left: -11px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='40'><circle cx='20' cy='20' r='6' fill='%23efb9d1'/><circle cx='60' cy='20' r='13' fill='%23efb9d1'/></svg>");
+  background-repeat: repeat-x; background-position: left center;
+}
